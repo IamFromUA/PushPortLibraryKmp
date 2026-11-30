@@ -16,11 +16,11 @@ public fun createAndroidPushPort(context: Context, activity: () -> Activity?): P
 
 private class AndroidDriver(private val context: Context, private val activity: () -> Activity?) : PushPortDriver, AppProfileProvider {
     override fun profileSnapshot(): AppProfileSnapshot = NativePushPort.appProfile(context).let {
-        AppProfileSnapshot(AppProfile(it.id, it.name, it.value))
+        AppProfileSnapshot(AppProfile(it.id, it.name, it.value, it.parameters))
     }
 
     override suspend fun resolveProfile(): AppProfile = NativePushPort.resolveAppProfile(context).let {
-        AppProfile(it.id, it.name, it.value)
+        AppProfile(it.id, it.name, it.value, it.parameters)
     }
 
     override suspend fun initialize(configuration: PushPortConfiguration) {

@@ -27,9 +27,9 @@ class PushPortTest {
         val sdk = PushPort(driver)
         sdk.initialize(PushPortConfiguration(appId))
         assertEquals(AppProfile(), sdk.resolveAppProfile())
-        val selected = BridgeStatus.json.decodeFromString<AppProfileSnapshot>("""{"appProfile":{"id":"shop","name":"Магазин","value":"catalog"},"profileChecked":true}""")
+        val selected = BridgeStatus.json.decodeFromString<AppProfileSnapshot>("""{"appProfile":{"id":"shop","name":"Магазин","value":"catalog","parameters":{"1":"blue","5":"Привет"}},"profileChecked":true}""")
         driver.select(selected)
-        assertEquals(AppProfile("shop", "Магазин", "catalog"), sdk.resolveAppProfile())
+        assertEquals(AppProfile("shop", "Магазин", "catalog", mapOf("1" to "blue", "5" to "Привет")), sdk.resolveAppProfile())
         assertEquals(0, driver.permissionRequests)
     }
 

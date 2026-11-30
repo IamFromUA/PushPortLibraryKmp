@@ -27,7 +27,18 @@ public data class PushPortConfiguration(
 }
 
 @Serializable
-public data class AppProfile(public val id: String = "default", public val name: String = "Основной", public val value: String = "")
+public data class AppProfile(
+    public val id: String = "default",
+    public val name: String = "Основной",
+    public val value: String = "",
+    public val parameters: Map<String, String> = emptyMap(),
+) {
+    public constructor(id: String = "default", name: String = "Основной", value: String = "") :
+        this(id, name, value, emptyMap())
+
+    public fun copy(id: String = this.id, name: String = this.name, value: String = this.value): AppProfile =
+        AppProfile(id, name, value, parameters)
+}
 
 /** Credentials and raw platform push tokens are intentionally absent from the shared status. */
 @Serializable

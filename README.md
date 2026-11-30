@@ -1,5 +1,7 @@
 # PushPort Kotlin Multiplatform SDK
 
+**Source version 0.2.0** adds [profile parameters](#profile-parameters-020). Published installation examples below use 0.1.1.
+
 Shared Kotlin API over the native PushPort Android, Apple and Web SDKs. **Version 0.1.1 is published on Maven Central.** This package delegates token registration, persistence, permissions and delivery to the platform SDK. It creates no extra installation, HTTP client or competing notification handler.
 
 | Target | Adapter | Requirements |
@@ -120,3 +122,7 @@ Apache-2.0 · Oleh Yurkov · support@pushport.dev
 Source: [PushPortLibraryKmp](https://github.com/IamFromUA/PushPortLibraryKmp) · [Integration documentation](https://pushport.dev/docs/)
 
 See [diagnostics, consent, images and user profiles](docs/diagnostics.md) for version 0.1.1.
+
+### Profile parameters (0.2.0)
+
+Each profile can carry up to five optional public strings, keyed by `1` through `5`. Read a slot with `profile.parameters["1"]`. A missing slot has no value. Parameters follow the selected profile, including the cached offline result.

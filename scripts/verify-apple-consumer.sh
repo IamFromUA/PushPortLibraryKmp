@@ -2,7 +2,7 @@
 set -euo pipefail
 repository="${1:?Pass an absolute path to the complete local Maven repository}"
 bash gradlew --no-daemon -p examples/apple-consumer linkDebugFrameworkIosSimulatorArm64 "-Ppushport.repository=$repository"
-package=(--version 0.1.1)
+package=(--version 0.2.0)
 if [[ -n "${PUSHPORT_KMP_LOCAL_APPLE_PACKAGE:-}" ]]; then
   package=(--local-package "$PUSHPORT_KMP_LOCAL_APPLE_PACKAGE")
 fi
