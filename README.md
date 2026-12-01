@@ -1,12 +1,12 @@
 # PushPort Kotlin Multiplatform SDK
 
-**Source version 0.2.0** adds [profile parameters](#profile-parameters-020). Published installation examples below use 0.1.1.
+**Version 0.2.0** adds [named profile parameters](#profile-parameters-020).
 
-Shared Kotlin API over the native PushPort Android, Apple and Web SDKs. **Version 0.1.1 is published on Maven Central.** This package delegates token registration, persistence, permissions and delivery to the platform SDK. It creates no extra installation, HTTP client or competing notification handler.
+Shared Kotlin API over the native PushPort Android, Apple and Web SDKs. **Version 0.2.0 is published on Maven Central.** This package delegates token registration, persistence, permissions and delivery to the platform SDK. It creates no extra installation, HTTP client or competing notification handler.
 
 | Target | Adapter | Requirements |
 | --- | --- | --- |
-| Android | Native `dev.pushport:android-sdk:0.1.1` | Android API 23+, foreground Activity for permission prompts |
+| Android | Native `dev.pushport:android-sdk:0.2.0` | Android API 23+, foreground Activity for permission prompts |
 | iOS device / Apple Silicon and Intel simulator | Objective-C bridge implemented by PushPort Swift package | iOS 15+, macOS/Xcode to build, PushPort SPM product linked in the host |
 | Kotlin/JS browser | Native `@pushport/web-sdk` module | Secure browser context, same-origin service worker |
 | JVM | Common facade / custom driver and portable tests | No native JVM notification delivery |
@@ -19,7 +19,7 @@ Add `mavenCentral()` and `google()` to your repositories and the dependency to t
 
 ```kotlin
 commonMain.dependencies {
-    implementation("dev.pushport:kmp-sdk:0.1.1")
+    implementation("dev.pushport:kmp-sdk:0.2.0")
 }
 ```
 
@@ -80,7 +80,7 @@ external object NativeWebSdk
 val client = createWebPushPort(NativeWebSdk, serviceWorkerUrl = "/pushport-sw.js")
 ```
 
-The Web SDK is currently distributed through its GitHub release archive, not the npm registry. For a Gradle-managed Kotlin/JS host, use `implementation(npm("@pushport/web-sdk", "https://github.com/IamFromUA/PushPortLibraryWeb/releases/download/0.1.1/pushport-web-sdk-0.1.1.tgz"))` in `jsMain.dependencies`, or install that archive in the host JavaScript project. Copy `dist/pushport-sw.js` from the dependency into the site's public directory. After npm registry publication, the dependency may use version `0.1.1` directly. SSR import is safe, but initialize the client only in a supported browser. Request permission from an actual user click.
+The Web SDK is currently distributed through its GitHub release archive, not the npm registry. For a Gradle-managed Kotlin/JS host, use `implementation(npm("@pushport/web-sdk", "https://github.com/IamFromUA/PushPortLibraryWeb/releases/download/0.2.0/pushport-web-sdk-0.2.0.tgz"))` in `jsMain.dependencies`, or install that archive in the host JavaScript project. Copy `dist/pushport-sw.js` from the dependency into the site's public directory. After npm registry publication, the dependency may use version `0.2.0` directly. SSR import is safe, but initialize the client only in a supported browser. Request permission from an actual user click.
 
 ## Application profiles
 
@@ -105,7 +105,7 @@ Use the checked-in wrapper, JDK 17, Node.js 24 and Android SDK 36. Portable veri
 ./gradlew jvmTest jsNodeTest
 ```
 
-In SDK 0.1.1, `syncError == "identity_token_required"` means a queued login needs a fresh identity token. Obtain it from your backend for the same installation and External ID, then call login again. Pending profile changes resume in order. Notification statistics continue to sync while login waits. Logging out or logging in with a different External ID discards edits queued for the prior account.
+In SDK 0.2.0, `syncError == "identity_token_required"` means a queued login needs a fresh identity token. Obtain it from your backend for the same installation and External ID, then call login again. Pending profile changes resume in order. Notification statistics continue to sync while login waits. Logging out or logging in with a different External ID discards edits queued for the prior account.
 
 For unreleased Android changes, native adapter verification can use an **explicit** local Maven repository:
 
@@ -115,13 +115,13 @@ For unreleased Android changes, native adapter verification can use an **explici
 
 For iOS run `compileKotlinIosArm64 compileKotlinIosSimulatorArm64 compileKotlinIosX64` on macOS, then run `bash scripts/verify-apple-consumer.sh "$PWD/build/maven-repository"` after local publication to link an independent KMP application with the public Swift package. Set `PUSHPORT_KMP_LOCAL_APPLE_PACKAGE` to an Apple SDK checkout to verify unpublished native changes. Set `PUSHPORT_KMP_TEST_SIMULATOR` to a simulator UDID to also launch the app and verify that the Kotlin client initializes with consent pending. [Architecture/API](docs/architecture.md), [publishing](docs/publishing.md), [security](SECURITY.md).
 
-KMP 0.1.1 and Android 0.1.1 are published on Maven Central; Apple 0.1.1 uses SPM and Web 0.1.1 uses its public GitHub npm archive. For future releases, verify these exact native dependencies and final Apple linking before publishing KMP. Package availability and provider delivery are separate. Check the platform status in the PushPort console before testing real notifications.
+KMP 0.2.0 and Android 0.2.0 are published on Maven Central; Apple 0.2.0 uses SPM and Web 0.2.0 uses its public GitHub npm archive. For future releases, verify these exact native dependencies and final Apple linking before publishing KMP. Package availability and provider delivery are separate. Check the platform status in the PushPort console before testing real notifications.
 
 Apache-2.0 · Oleh Yurkov · support@pushport.dev
 
 Source: [PushPortLibraryKmp](https://github.com/IamFromUA/PushPortLibraryKmp) · [Integration documentation](https://pushport.dev/docs/)
 
-See [diagnostics, consent, images and user profiles](docs/diagnostics.md) for version 0.1.1.
+See [diagnostics, consent, images and user profiles](docs/diagnostics.md) for version 0.2.0.
 
 ### Profile parameters (0.2.0)
 
